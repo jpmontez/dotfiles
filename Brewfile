@@ -29,7 +29,7 @@ brew "tree"            # directory listing
 
 # ---- Dev tooling ----
 brew "gh"              # GitHub CLI — auth, PRs, issues
-brew "node"
+brew "node@24", link: true  # keg-only; linked so it is the default `node` (julianmontez.com pins ^24)
 brew "go"              # also needed for nvim's gopls (Mason installs it via `go install`)
 brew "python@3.14"
 brew "uv"               # Python package/project manager

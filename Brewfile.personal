@@ -1,4 +1,4 @@
-# Opt-in install list — media, games, and creative apps.
+# Opt-in install list — media, games, creative apps, and personal-project tooling.
 #
 # Skipped on work machines. bootstrap.sh asks once whether to include this
 # tier and records the answer in .machine (gitignored); pass --personal or
@@ -15,6 +15,14 @@ cask_args adopt: true
 
 # ---- CLI ----
 brew "exiftool"  # read/write image and video metadata
+
+# ---- julianmontez.com infra ----
+tap "cloudflare/cloudflare"
+brew "cloudflare/cloudflare/cf-terraforming"  # export Cloudflare resources as Terraform
+brew "opentofu"
+brew "terraform-docs"
+brew "libnghttp3"
+brew "libngtcp2"
 
 # ---- GUI apps ----
 cask "adobe-creative-cloud"

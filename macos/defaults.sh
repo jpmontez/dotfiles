@@ -144,7 +144,6 @@ LOGIN_ITEM_APPS=(
   "/Applications/Rectangle.app"
   "/Applications/Mullvad VPN.app"
   "/Applications/Amphetamine.app"
-  "/Applications/Thaw.app"
   "/Applications/Clipy.app"
 )
 
