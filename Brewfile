@@ -49,7 +49,7 @@ cask "font-meslo-lg-nerd-font"  # Ghostty's configured font — falls back silen
 cask "claude-code@latest"
 cask "claude"             # Claude desktop app
 cask "google-chrome"
-cask "docker-desktop"
+cask "orbstack"           # Docker engine, Linux VMs, and a local Kubernetes cluster
 cask "1password"
 cask "1password-cli"      # `op`
 cask "rectangle"          # keyboard-driven window manager
