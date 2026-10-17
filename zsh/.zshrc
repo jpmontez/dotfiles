@@ -43,14 +43,13 @@ tmux() {
 # Claude Code stores sessions under ~/.claude/projects/<pwd>/ with every
 # non-alphanumeric character (/, ., space, ...) replaced by '-', which
 # ${PWD//[^[:alnum:]]/-} reproduces; (N) suppresses the glob error on no match.
+# --continue ignores non-interactive sessions (claude -p, SDK), so only count
+# files with an interactive "cli" entrypoint; /dev/null keeps grep off stdin
+# when the glob is empty.
 claude() {
-  if (( $# == 0 )); then
-    local sessions=("$HOME/.claude/projects/${PWD//[^[:alnum:]]/-}"/*.jsonl(N))
-    if (( ${#sessions} > 0 )); then
-      command claude --continue
-    else
-      command claude
-    fi
+  if (( $# == 0 )) && grep -qs '"entrypoint":"cli"' \
+      "$HOME/.claude/projects/${PWD//[^[:alnum:]]/-}"/*.jsonl(N) /dev/null; then
+    command claude --continue
   else
     command claude "$@"
   fi
