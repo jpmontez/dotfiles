@@ -42,16 +42,23 @@ tmux() {
 # invoked bare, falling back to a fresh session if none exists.
 # Claude Code stores sessions under ~/.claude/projects/<pwd>/ with every
 # non-alphanumeric character (/, ., space, ...) replaced by '-', which
-# ${PWD//[^[:alnum:]]/-} reproduces; (N) suppresses the glob error on no match.
+# ${PWD//[^a-zA-Z0-9]/-} reproduces ([[:alnum:]] would also keep non-ASCII
+# letters); (N) suppresses the glob error on no match.
 # --continue ignores non-interactive sessions (claude -p, SDK), so only count
 # files with an interactive "cli" entrypoint; /dev/null keeps grep off stdin
 # when the glob is empty.
+# If a claude is already running in this directory, start fresh instead:
+# --continue would attach a second client to that same session.
 claude() {
-  if (( $# == 0 )) && grep -qs '"entrypoint":"cli"' \
-      "$HOME/.claude/projects/${PWD//[^[:alnum:]]/-}"/*.jsonl(N) /dev/null; then
+  (( $# )) && { command claude "$@"; return }
+  local pids=$(pgrep -a -d, -x claude)
+  if [[ -n $pids ]] && lsof -a -d cwd -p "$pids" -Fn 2>/dev/null | grep -qxF "n${PWD:A}"; then
+    command claude
+  elif grep -qs '"entrypoint":"cli"' \
+      "$HOME/.claude/projects/${PWD//[^a-zA-Z0-9]/-}"/*.jsonl(N) /dev/null; then
     command claude --continue
   else
-    command claude "$@"
+    command claude
   fi
 }
 [ -f "$HOME/.aliases" ] && source "$HOME/.aliases"
