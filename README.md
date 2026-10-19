@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal dotfiles managed with [GNU stow](https://www.gnu.org/software/stow/). macOS first; Linux/WSL 2 gets the shell config and an apt fallback.
+Personal dotfiles managed with [GNU stow](https://www.gnu.org/software/stow/). macOS first; Linux/WSL 2 uses Homebrew too, skipping the macOS-only Brewfile entries.
 
 ---
 
@@ -13,7 +13,7 @@ cd ~/Development/dotfiles
 exec zsh
 ```
 
-`bootstrap.sh` installs dependencies (`brew bundle` on macOS, `apt-get` elsewhere), initializes submodules, stows every package, and sets zsh as the default shell. On macOS it also asks whether this is a personal machine and whether to apply system defaults.
+`bootstrap.sh` installs dependencies (`brew bundle` on both platforms; on Linux, apt supplies only Homebrew's build prerequisites), initializes submodules, stows every package, and sets zsh as the default shell. On macOS it also asks whether this is a personal machine and whether to apply system defaults.
 
 | Flag | Effect |
 |------|--------|

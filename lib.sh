@@ -20,8 +20,11 @@ STOW_PACKAGES=(zsh git tmux ghostty nvim claude)
 # every key or known_hosts file written there would land in the working tree.
 SSH_STOW_OPTS=(--no-folding)
 
+# Homebrew is used on both platforms; only its install prefix differs.
 if [[ "$(uname)" == "Darwin" ]]; then
   PLATFORM="macos"
+  BREW_BIN=/opt/homebrew/bin/brew
 else
   PLATFORM="linux"
+  BREW_BIN=/home/linuxbrew/.linuxbrew/bin/brew
 fi

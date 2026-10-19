@@ -16,6 +16,20 @@ print() {
   [ 0 -eq $# -a "prompt_pure_precmd" = "${funcstack[-1]}" ] || builtin print "$@";
 }
 
+# ---- base16 palette outside Ghostty ----
+# tmux styles with ANSI slots 16-21 (base16's extra neutrals), which Ghostty
+# pins in ghostty/config. Other terminals (Windows Terminal under WSL) leave
+# those slots at xterm's defaults, where colour20 is dark blue, so set them
+# with OSC 4 from the same palette lines. Skipped inside tmux: the outer
+# terminal's palette is what renders there.
+if [[ $TERM_PROGRAM != ghostty && -z $TMUX && -t 1 && -r ~/.config/ghostty/config ]]; then
+  for line in ${(M)${(f)"$(<~/.config/ghostty/config)"}:#palette = <16-21>=*}; do
+    line=${line#palette = }   # "20=#a7adba"
+    printf '\e]4;%s;rgb:%s/%s/%s\e\\' ${line%%=*} ${line:4:2} ${line:6:2} ${line:8:2}
+  done
+  unset line
+fi
+
 # ---- environment ----
 export COLORTERM=truecolor
 export EDITOR=nvim

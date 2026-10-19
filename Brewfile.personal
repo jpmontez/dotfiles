@@ -17,13 +17,15 @@ cask_args adopt: true
 brew "exiftool"  # read/write image and video metadata
 
 # ---- julianmontez.com infra ----
-tap "cloudflare/cloudflare"
+# Homebrew won't load third-party tap formulae until trusted; trust only this one.
+tap "cloudflare/cloudflare", trusted: { formulae: ["cf-terraforming"] }
 brew "cloudflare/cloudflare/cf-terraforming"  # export Cloudflare resources as Terraform
 brew "opentofu"
 brew "terraform-docs"
 brew "libnghttp3"
 brew "libngtcp2"
 
+if OS.mac?
 # ---- GUI apps ----
 cask "adobe-creative-cloud"
 cask "iina"         # video player
@@ -39,6 +41,7 @@ cask "whatsapp"
 mas "Logic Pro",  id: 634148309   # multi-GB download
 mas "Infuse",     id: 1136220934
 mas "Highland 2", id: 1171820258
+end
 
 # ---- Manual installs (no Homebrew cask exists) ----
 # These have to be downloaded and installed by hand:

@@ -29,6 +29,11 @@ tier="core only"
 # ---------------------------------------------------------------------------
 section "Packages (tier: $tier)"
 # ---------------------------------------------------------------------------
+# A non-login shell may not have run .zprofile's `brew shellenv`.
+if ! command -v brew &>/dev/null && [[ -x "$BREW_BIN" ]]; then
+  eval "$("$BREW_BIN" shellenv)"
+fi
+
 if ! command -v brew &>/dev/null; then
   bad "Homebrew not installed"
   hint "./bootstrap.sh"
@@ -151,6 +156,16 @@ if [[ "$SHELL" == "$zsh_path" ]]; then
 else
   bad "default shell is $SHELL, want $zsh_path"
   hint "chsh -s $zsh_path"
+fi
+
+# Claude Code comes from the Brewfile cask. A second copy elsewhere on PATH
+# (e.g. the native installer's ~/.local/bin/claude, which .zshrc puts first)
+# shadows it, so `brew upgrade` never reaches the binary you actually run.
+mapfile -t claude_bins < <(type -ap claude)
+if (( ${#claude_bins[@]} > 1 )); then
+  bad "multiple claude binaries on PATH; the first one wins"
+  printf '%s\n' "${claude_bins[@]}" | detail
+  hint "keep the Homebrew one; remove the others (native install: rm ~/.local/bin/claude; rm -rf ~/.local/share/claude)"
 fi
 
 if [[ "$PLATFORM" == "macos" ]]; then

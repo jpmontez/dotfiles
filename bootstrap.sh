@@ -84,40 +84,40 @@ if [[ "$PLATFORM" == "macos" ]]; then
     echo ">>> Waiting for the Command Line Tools install to finish..."
     until xcode-select -p &>/dev/null; do sleep 10; done
   fi
-
-  # Install Homebrew if missing.
-  if ! command -v brew &>/dev/null; then
-    echo ">>> Installing Homebrew..."
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  fi
-
-  # Ensure brew is on PATH for this session (a fresh install doesn't update
-  # the current shell; a pre-existing install may be in a non-default location).
-  if ! command -v brew &>/dev/null; then
-    for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-      if [[ -x "$brew_bin" ]]; then
-        eval "$("$brew_bin" shellenv)"
-        break
-      fi
-    done
-    if ! command -v brew &>/dev/null; then
-      echo ">>> Homebrew is not on PATH and was not found in either standard location." >&2
-      exit 1
-    fi
-  fi
-
-  # A missing App Store sign-in makes `mas` entries fail. Warn and carry on
-  # rather than aborting before anything gets stowed.
-  BREWFILES=("$DOTFILES_DIR/Brewfile")
-  [[ "$PERSONAL" == yes ]] && BREWFILES+=("$DOTFILES_DIR/Brewfile.personal")
-  for bf in "${BREWFILES[@]}"; do
-    brew bundle --file="$bf" || deps_failed=1
-  done
-  (( deps_failed )) && echo ">>> Warning: some packages failed to install; continuing." >&2
 else
+  # Homebrew on Linux needs a compiler toolchain and these basics. Everything
+  # else comes from the Brewfile: apt's tmux/neovim/stow are too old here.
   sudo apt-get update -qq
-  sudo apt-get install -y git curl stow zsh tmux neovim xclip ripgrep fd-find
+  sudo apt-get install -y build-essential procps curl file git
 fi
+
+# Install Homebrew if missing. NONINTERACTIVE skips its "press RETURN" prompt
+# on unattended runs.
+if ! command -v brew &>/dev/null && [[ ! -x "$BREW_BIN" ]]; then
+  echo ">>> Installing Homebrew..."
+  interactive || export NONINTERACTIVE=1
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+
+# Ensure brew is on PATH for this session (a fresh install doesn't update
+# the current shell). Its prefix differs by platform — see lib.sh.
+if ! command -v brew &>/dev/null; then
+  if [[ -x "$BREW_BIN" ]]; then
+    eval "$("$BREW_BIN" shellenv)"
+  else
+    echo ">>> Homebrew is not on PATH and was not found at $BREW_BIN." >&2
+    exit 1
+  fi
+fi
+
+# A missing App Store sign-in makes `mas` entries fail. Warn and carry on
+# rather than aborting before anything gets stowed.
+BREWFILES=("$DOTFILES_DIR/Brewfile")
+[[ "$PERSONAL" == yes ]] && BREWFILES+=("$DOTFILES_DIR/Brewfile.personal")
+for bf in "${BREWFILES[@]}"; do
+  brew bundle --file="$bf" || deps_failed=1
+done
+(( deps_failed )) && echo ">>> Warning: some packages failed to install; continuing." >&2
 
 # ---- Init git submodules ----
 echo ">>> Initializing git submodules..."

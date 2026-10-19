@@ -1,2 +1,5 @@
 # https://github.com/openai/codex/issues/6960#issuecomment-3556921714
-[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  [[ -x $brew_bin ]] && eval "$($brew_bin shellenv zsh)" && break
+done
+unset brew_bin
