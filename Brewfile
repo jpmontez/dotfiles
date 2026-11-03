@@ -35,7 +35,8 @@ brew "tree"            # directory listing
 brew "gh"              # GitHub CLI — auth, PRs, issues
 # Homebrew won't load third-party tap formulae until trusted; trust only bun.
 tap "oven-sh/bun", trusted: { formulae: ["bun"] }
-brew "oven-sh/bun/bun"  # JS runtime and package manager; no Node on this machine
+brew "oven-sh/bun/bun"  # JS runtime for ig-hush
+brew "node"             # Node 26 LTS; Claude Code plugin hooks, julianmontez.com, cf
 brew "go"              # also needed for nvim's gopls (Mason installs it via `go install`)
 brew "python@3.14"
 brew "uv"               # Python package/project manager
