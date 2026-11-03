@@ -93,8 +93,3 @@ path=("${GOPATH}/bin" $path)
 
 # ---- Python ----
 path=("${HOME}/.local/bin" $path)
-
-# ---- Bun ----
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-export BUN_INSTALL="$HOME/.bun"
-path=("$BUN_INSTALL/bin" $path)

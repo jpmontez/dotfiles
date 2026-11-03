@@ -15,6 +15,10 @@ cask_args adopt: true
 
 # ---- CLI ----
 brew "exiftool"  # read/write image and video metadata
+brew "ffmpeg"    # convert and edit video/audio
+brew "graphviz"  # render diagrams (`dot`)
+brew "docker"    # Docker CLI
+brew "kind"      # local Kubernetes clusters in Docker
 
 # ---- julianmontez.com infra ----
 # Homebrew won't load third-party tap formulae until trusted; trust only this one.
@@ -41,6 +45,8 @@ cask "whatsapp"
 mas "Logic Pro",  id: 634148309   # multi-GB download
 mas "Infuse",     id: 1136220934
 mas "Highland 2", id: 1171820258
+mas "iA Writer",  id: 775737590
+mas "Tomito",     id: 1526042938
 end
 
 # ---- Manual installs (no Homebrew cask exists) ----

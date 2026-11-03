@@ -33,7 +33,9 @@ brew "tree"            # directory listing
 
 # ---- Dev tooling ----
 brew "gh"              # GitHub CLI — auth, PRs, issues
-brew "node@24", link: true  # keg-only; linked so it is the default `node` (julianmontez.com pins ^24)
+# Homebrew won't load third-party tap formulae until trusted; trust only bun.
+tap "oven-sh/bun", trusted: { formulae: ["bun"] }
+brew "oven-sh/bun/bun"  # JS runtime and package manager; no Node on this machine
 brew "go"              # also needed for nvim's gopls (Mason installs it via `go install`)
 brew "python@3.14"
 brew "uv"               # Python package/project manager
