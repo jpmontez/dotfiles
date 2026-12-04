@@ -161,7 +161,9 @@ fi
 # Claude Code comes from the Brewfile cask. A second copy elsewhere on PATH
 # (e.g. the native installer's ~/.local/bin/claude, which .zshrc puts first)
 # shadows it, so `brew upgrade` never reaches the binary you actually run.
-mapfile -t claude_bins < <(type -ap claude)
+# No mapfile: macOS ships bash 3.2.
+claude_bins=()
+while IFS= read -r bin; do claude_bins+=("$bin"); done < <(type -ap claude)
 if (( ${#claude_bins[@]} > 1 )); then
   bad "multiple claude binaries on PATH; the first one wins"
   printf '%s\n' "${claude_bins[@]}" | detail

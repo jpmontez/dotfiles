@@ -19,6 +19,7 @@ brew "ffmpeg"    # convert and edit video/audio
 brew "graphviz"  # render diagrams (`dot`)
 brew "docker"    # Docker CLI
 brew "kind"      # local Kubernetes clusters in Docker
+brew "poppler"   # PDF tools (pdftotext, pdftoppm)
 
 # ---- julianmontez.com infra ----
 # Homebrew won't load third-party tap formulae until trusted; trust only this one.
@@ -36,6 +37,7 @@ cask "iina"         # video player
 cask "discord"
 cask "jdownloader"  # download manager
 cask "runelite"     # RuneScape client
+cask "sonos"
 cask "steam"
 cask "stremio"
 cask "transmission" # BitTorrent client
