@@ -35,7 +35,8 @@ Each package directory mirrors `$HOME` and is symlinked in by `stow`:
 | `zsh`     | `.zshrc`, `.zprofile`, `.aliases`, `.zpreztorc` | Shell config + prezto init and settings |
 | `git`     | `.gitconfig`                      | Git identity and defaults      |
 | `tmux`    | `.tmux.conf`                      | Prefix, vim keys, copy-paste   |
-| `ghostty` | `.config/ghostty/config`          | Font, palette, bells, Option-as-Alt |
+| `ghostty` | `.config/ghostty/config`, `themes/base16-ocean` | Font, palette, bells, Option-as-Alt |
+| `rex`     | `.config/rex/init.lua`            | Rex keybindings mirroring tmux (prefix `C-a`), popups |
 | `ssh`     | `.ssh/config`                     | Stowed `--no-folding` — see [below](#why-ssh-is-stowed-differently) |
 | `nvim`    | `.config/nvim`                    | Submodule: kickstart.nvim      |
 | `claude`  | `.claude/statusline.sh`           | Claude Code status line (`settings.json` is Claude Code's own, not stowed) |
@@ -136,7 +137,8 @@ repo. `doctor.sh` flags it if it ever folds back.
 2. **GitHub CLI** — `gh auth login`.
 3. **App Store** — sign in, then re-run `brew bundle` if `mas` entries were skipped.
 4. **tmux plugins** — TPM auto-installs on first launch; `prefix + I` after adding plugins later.
-5. **Check your work** — `./doctor.sh` should come back clean.
+5. **Rex** — keybindings come from `init.lua`; appearance is app settings. Once: Command Palette → *Import Theme File* → `~/.config/ghostty/themes/base16-ocean`; Settings → Terminal font *MesloLGL Nerd Font Mono* 11, Option Key → left as Alt.
+6. **Check your work** — `./doctor.sh` should come back clean.
 
 ---
 
